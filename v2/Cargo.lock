@@ -1666,6 +1666,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
 
 [[package]]
+name = "foldhash"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
+
+[[package]]
 name = "foreign-types"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2391,7 +2397,7 @@ checksum = "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
 dependencies = [
  "allocator-api2",
  "equivalent",
- "foldhash",
+ "foldhash 0.1.5",
 ]
 
 [[package]]
@@ -2399,6 +2405,15 @@ name = "hashbrown"
 version = "0.16.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
+
+[[package]]
+name = "hashbrown"
+version = "0.17.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
+dependencies = [
+ "foldhash 0.2.0",
+]
 
 [[package]]
 name = "hdrhistogram"
@@ -3286,6 +3301,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "lru"
+version = "0.19.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d4e2a1b977b42ee8b53a2a4adbd1183431c493f1d1960b7ccd893e2f0b9407ba"
+dependencies = [
+ "hashbrown 0.17.2",
+]
+
+[[package]]
 name = "lru-slab"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3412,7 +3436,7 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ab86df06cf1705ca37692b4fc0027868f92e5170a7ebb1d706302f04b6044f70"
 dependencies = [
- "midstreamer-temporal-compare",
+ "midstreamer-temporal-compare 0.1.1",
  "nalgebra",
  "ndarray 0.16.1",
  "serde",
@@ -3453,12 +3477,24 @@ dependencies = [
 
 [[package]]
 name = "midstreamer-temporal-compare"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e1f935ba86c1632a3b5bc5e1cb56a308d4c5d2ec87c84db551c65f3e1001a642"
+checksum = "7d0e3ac9149f5576aa8b4ce22d3353bb8ab94cf25a7905c5329b04ba8af2d01e"
 dependencies = [
  "dashmap",
- "lru",
+ "lru 0.12.5",
+ "serde",
+ "thiserror 2.0.18",
+]
+
+[[package]]
+name = "midstreamer-temporal-compare"
+version = "0.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7d2e32e403edcb30d7fbca7249eb32b0ee958c11edee212d94f496e7ecfa2aef"
+dependencies = [
+ "dashmap",
+ "lru 0.19.2",
  "serde",
  "thiserror 2.0.18",
 ]
@@ -8540,7 +8576,7 @@ dependencies = [
  "chrono",
  "criterion",
  "midstreamer-attractor",
- "midstreamer-temporal-compare",
+ "midstreamer-temporal-compare 0.2.3",
  "ndarray 0.15.6",
  "ndarray-linalg",
  "num-complex",
